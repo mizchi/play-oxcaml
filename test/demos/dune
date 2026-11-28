@@ -1,0 +1,5 @@
+(cram
+ (deps
+  %{exe:../../examples/main.exe}
+  ../../examples/typed_expr.ml
+  %{bin:ocamlc}))

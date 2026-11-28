@@ -1,0 +1,15 @@
+opam-version: "2.0"
+name: "oxcaml-odoc-patches"
+version: "enabled"
+synopsis: "Select upstream odoc with OxCaml support"
+maintainer: "mizchi"
+authors: "David Allsopp"
+homepage: "https://github.com/oxcaml/opam-repository"
+bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+license: "CC0-1.0+"
+conflicts: "oxcaml-odoc"
+depends: [
+  ("oxcaml-ojs" {post} | "oxcaml-ojs-patches" {post})
+  "oxcaml" {post}
+  "odoc" {build & = "3.2.2+ox"}
+]

@@ -1,0 +1,13 @@
+(executable
+ (name main)
+ (enabled_if
+  (= %{profile} server))
+ (libraries
+  eio
+  eio.unix
+  eio_main
+  cohttp-eio
+  http
+  uri
+  play_oxcaml_domain
+  play_oxcaml_workflow))

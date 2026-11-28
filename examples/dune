@@ -1,0 +1,11 @@
+(menhir
+ (modules calc_parser))
+
+(ocamllex calc_lexer)
+
+(executable
+ (name main)
+ (modes native)
+ (flags
+  (:standard -extension comprehensions))
+ (libraries stdlib_stable))

@@ -1,6 +1,6 @@
 The CLI prints the sum.
 
-  $ ./main.exe
+  $ ../bin/main.exe
   42
 
 Returning a stack-allocated pair from the region that owns it is rejected.

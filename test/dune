@@ -1,0 +1,12 @@
+(cram
+ (deps %{exe:../bin/main.exe} %{bin:ocamlc}))
+
+(test
+ (name order_properties)
+ (libraries
+  play_oxcaml_domain
+  play_oxcaml_workflow
+  qcheck-core
+  qcheck-core.runner)
+ (action
+  (run %{test} --seed 42)))

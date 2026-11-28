@@ -1,5 +1,0 @@
-(executable
- (name main))
-
-(cram
- (deps %{exe:main.exe} %{bin:ocamlc}))

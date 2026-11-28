@@ -1,0 +1,11 @@
+(executable
+ (name main)
+ (modes native)
+ (enabled_if
+  (= %{profile} sqlite))
+ (libraries sqlite3))
+
+(cram
+ (enabled_if
+  (= %{profile} sqlite))
+ (deps %{exe:main.exe}))

@@ -1,0 +1,6 @@
+(executable
+ (name main)
+ (libraries play_oxcaml_core)
+ (modes wasm)
+ (enabled_if
+  (= %{profile} wasm)))

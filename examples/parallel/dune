@@ -1,0 +1,11 @@
+(library
+ (name play_oxcaml_parallel)
+ (modules square_sum)
+ (modes native)
+ (libraries stdlib_stable stdlib_upstream_compatible))
+
+(executable
+ (name main)
+ (modules main)
+ (modes native)
+ (libraries play_oxcaml_parallel stdlib_stable))

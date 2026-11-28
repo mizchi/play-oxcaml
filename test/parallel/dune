@@ -1,0 +1,8 @@
+(test
+ (name square_sum_test)
+ (modes native)
+ (libraries play_oxcaml_parallel stdlib_stable))
+
+(cram
+ (applies_to portable)
+ (deps %{bin:ocamlc}))

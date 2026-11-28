@@ -1,0 +1,12 @@
+module SumBounds
+  use int.Int
+
+  predicate signed30 (x: int) = -536870912 <= x <= 536870911
+  predicate signed31 (x: int) = -1073741824 <= x <= 1073741823
+
+  let sum_with_offset (left offset: int) : int
+    requires { signed30 left /\ signed30 offset }
+    ensures { result = left + offset }
+    ensures { signed31 result }
+  = left + offset
+end

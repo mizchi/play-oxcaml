@@ -1,0 +1,47 @@
+openapi: 3.1.0
+info:
+  title: Order Quote API
+  version: 0.1.0
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /quote:
+    get:
+      operationId: quoteOrderLine
+      summary: Quote a single order line
+      description: Returns 400 if the total exceeds the signed 64-bit range. The request has no body.
+      parameters:
+        - name: quantity
+          in: query
+          required: true
+          description: Positive quantity, up to 9223372036854775807.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          example: 2
+        - name: unit_price_cents
+          in: query
+          required: true
+          description: Nonnegative price in cents, up to 9223372036854775807.
+          schema:
+            type: integer
+            format: int64
+            minimum: 0
+          example: 125
+      responses:
+        '200':
+          description: The total in cents followed by a newline.
+          content:
+            text/plain:
+              schema:
+                type: string
+                pattern: '^(0|[1-9][0-9]*)\n$'
+              example: "250\n"
+        '400':
+          description: Invalid query parameters, an unexpected body, or an overflowing total.
+          content:
+            text/plain:
+              schema:
+                type: string
+              example: "Invalid order.\n"

@@ -1,0 +1,18 @@
+(library
+ (name play_oxcaml_jane)
+ (modules sexp_demo capsule_demo)
+ (modes native)
+ (enabled_if
+  (= %{profile} demos))
+ (libraries base stdio capsule)
+ (preprocess
+  (pps ppx_sexp_conv ppx_expect))
+ (inline_tests))
+
+(executable
+ (name main)
+ (modules main)
+ (modes native)
+ (enabled_if
+  (= %{profile} demos))
+ (libraries play_oxcaml_jane))
